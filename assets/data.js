@@ -86,7 +86,10 @@ window.COURSE = {
 };
 
 // สไลด์ เอกสาร และแบบฝึกหัด — จะเพิ่มในขั้นถัดไป (ปล่อยว่างไว้ หน้าเว็บจะแสดง "เร็ว ๆ นี้")
-window.SLIDES = [];
+// สไลด์: เพิ่มบทใหม่โดยวาง PDF ไว้ที่ slides/chXX.pdf และภาพแต่ละหน้าไว้ที่ slides/chXX/p-01.jpg ... (+ thumb.jpg)
+window.SLIDES = [
+  { id: "01", title: "ความรู้เบื้องต้นเกี่ยวกับ Generative AI", en: "Introduction to Generative AI", pages: 30, weeks: "สัปดาห์ 1" }
+];
 window.DOCS = [];
 window.EXERCISES = [];
 window.MATH_EXAMPLES = 32;
