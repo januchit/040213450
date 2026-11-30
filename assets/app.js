@@ -344,6 +344,58 @@
   });
 
 
+
+  /* ---------------- เอกสารประกอบการสอน ---------------- */
+  function renderDocList() {
+    const total = D.reduce((a, d) => a + d.pages, 0);
+    const cards = D.map((d) => `
+      <a class="deck doc" href="#docs/${d.id}">
+        <div class="thumb"><img src="docs/ch${d.id}/thumb.jpg" alt="หน้าแรกเอกสารบทที่ ${parseInt(d.id, 10)}" loading="lazy"></div>
+        <div class="body">
+          <div class="ch">บทที่ ${parseInt(d.id, 10)}</div>
+          <div class="tt">${d.title}</div>
+          <div class="en">${d.en}</div>
+          <div class="foot"><span>${d.weeks}</span><span>${d.pages} หน้า · PDF ${d.size}</span></div>
+        </div>
+      </a>`).join("");
+    app.innerHTML = `
+      <div class="page">
+        <section class="hero">
+          <div class="eyebrow"><b>เอกสารประกอบการสอน</b> · ${C.code} · ${C.term}</div>
+          <h1>เอกสารประกอบการสอนรายบท</h1>
+          <p class="en">${D.length} บท · ${total} หน้า — อ่านบนเว็บได้ทันที หรือดาวน์โหลดเป็น PDF</p>
+          ${seg()}
+        </section>
+        <div class="slide-grid">${cards}</div>
+      </div>`;
+  }
+
+  function renderDocReader(id) {
+    const d = byId(D, id);
+    if (!d) return renderDocList();
+    const idx = D.indexOf(d), prev = D[idx - 1], next = D[idx + 1];
+    const pages = Array.from({ length: d.pages }, (_, i) => `
+      <figure class="doc-page" id="dp-${i + 1}"><img src="docs/ch${id}/p-${pad(i + 1)}.jpg" alt="หน้า ${i + 1}" loading="${i < 2 ? "eager" : "lazy"}" width="1100" height="1556"><figcaption>${i + 1} / ${d.pages}</figcaption></figure>`).join("");
+    app.innerHTML = `
+      <div class="page viewer doc-reader">
+        <div class="viewer-top">
+          <div>
+            <a class="back" href="#docs">${icon.left} เอกสารทั้งหมด</a>
+            <div class="viewer-title"><div class="ch">บทที่ ${parseInt(id, 10)} · ${d.weeks} · ${d.pages} หน้า</div><h1>${d.title}</h1></div>
+          </div>
+          <div class="btns">
+            <a class="btn" href="docs/ch${id}.pdf" target="_blank" rel="noopener">${icon.doc}เปิด PDF</a>
+            <a class="btn primary" href="docs/ch${id}.pdf" download="บทที่${parseInt(id, 10)}_${d.en.replace(/[^A-Za-z0-9]+/g, "_")}.pdf">${icon.dl}ดาวน์โหลด PDF (${d.size})</a>
+          </div>
+        </div>
+        <div class="doc-pages">${pages}</div>
+        <nav class="pager">
+          ${prev ? `<a href="#docs/${prev.id}"><div class="lbl">← บทก่อนหน้า</div><div class="nm">บทที่ ${parseInt(prev.id, 10)} ${prev.title}</div></a>` : "<span></span>"}
+          ${next ? `<a class="r" href="#docs/${next.id}"><div class="lbl">บทถัดไป →</div><div class="nm">บทที่ ${parseInt(next.id, 10)} ${next.title}</div></a>` : "<span></span>"}
+        </nav>
+      </div>`;
+  }
+
   /* ---------------- เร็ว ๆ นี้ ---------------- */
   const SOON = {
     slides: ["สไลด์ประกอบการเรียน", icon.slides, "สไลด์รายบทจะเปิดให้อ่านบนเว็บและดาวน์โหลดเป็น PDF เร็ว ๆ นี้"],
@@ -383,6 +435,11 @@
     else if (tab === "slides" && S.length) {
       if (parts[1] && slideById(parts[1])) { renderViewer(parts[1], +parts[2] || 1); const s = slideById(parts[1]); document.title = `บทที่ ${parseInt(s.id, 10)} ${s.title} · ${C.code}`; }
       else { renderSlideList(); document.title = `สไลด์ · ${C.code}`; }
+    }
+    else if (tab === "docs" && D.length) {
+      const d = parts[1] && byId(D, parts[1]);
+      if (d) { renderDocReader(d.id); document.title = `เอกสารบทที่ ${parseInt(d.id, 10)} ${d.title} · ${C.code}`; }
+      else { renderDocList(); document.title = `เอกสารประกอบการสอน · ${C.code}`; }
     }
     else { renderSoon(tab); document.title = `${SOON[tab][0]} · ${C.code}`; }
     window.scrollTo({ top: 0, behavior: "instant" });

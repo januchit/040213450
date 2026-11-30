@@ -102,6 +102,20 @@ window.SLIDES = [
   { id: "12", title: "AI Agents และ Tool Use", en: "AI Agents and Tool Use", pages: 27, weeks: "สัปดาห์ 12" },
   { id: "13", title: "จริยธรรมและความปลอดภัยของ Generative AI", en: "Ethics and Safety of Generative AI", pages: 29, weeks: "สัปดาห์ 13" }
 ];
-window.DOCS = [];
+window.DOCS = [
+  { id: "01", title: "ความรู้เบื้องต้นเกี่ยวกับ Generative AI", en: "Introduction to Generative AI", pages: 26, size: "2.4 MB", weeks: "สัปดาห์ 1" },
+  { id: "02", title: "Large Language Models (LLMs)", en: "Large Language Models", pages: 31, size: "3.2 MB", weeks: "สัปดาห์ 2" },
+  { id: "03", title: "การทำงานภายใน LLMs", en: "How LLMs Work Internally", pages: 24, size: "2.7 MB", weeks: "สัปดาห์ 3" },
+  { id: "04", title: "ความรู้เบื้องต้นเกี่ยวกับ Prompt Engineering", en: "Introduction to Prompt Engineering", pages: 23, size: "2.7 MB", weeks: "สัปดาห์ 4" },
+  { id: "05", title: "เทคนิค Prompting ขั้นพื้นฐาน", en: "Basic Prompting Techniques", pages: 24, size: "2.9 MB", weeks: "สัปดาห์ 5" },
+  { id: "06", title: "เทคนิค Prompting ขั้นสูง (I)", en: "Advanced Prompting Techniques I", pages: 24, size: "3.2 MB", weeks: "สัปดาห์ 6" },
+  { id: "07", title: "เทคนิค Prompting ขั้นสูง (II)", en: "Advanced Prompting Techniques II", pages: 23, size: "3.2 MB", weeks: "สัปดาห์ 7" },
+  { id: "08", title: "การออกแบบ Prompt สำหรับงานเฉพาะด้าน", en: "Prompt Design for Specific Tasks", pages: 23, size: "3.3 MB", weeks: "สัปดาห์ 8" },
+  { id: "09", title: "Prompt Engineering สำหรับการเขียนโค้ด", en: "Prompt Engineering for Code", pages: 24, size: "3.0 MB", weeks: "สัปดาห์ 9" },
+  { id: "10", title: "Retrieval-Augmented Generation (RAG)", en: "Retrieval-Augmented Generation", pages: 24, size: "3.3 MB", weeks: "สัปดาห์ 10" },
+  { id: "11", title: "Fine-tuning และการปรับแต่ง LLM", en: "Fine-tuning and LLM Customization", pages: 24, size: "3.2 MB", weeks: "สัปดาห์ 11" },
+  { id: "12", title: "AI Agents และ Tool Use", en: "AI Agents and Tool Use", pages: 23, size: "3.1 MB", weeks: "สัปดาห์ 12" },
+  { id: "13", title: "จริยธรรมและความปลอดภัยของ Generative AI", en: "Ethics and Safety of Generative AI", pages: 22, size: "3.1 MB", weeks: "สัปดาห์ 13" }
+];
 window.EXERCISES = [];
 window.MATH_EXAMPLES = 32;
