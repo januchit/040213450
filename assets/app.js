@@ -350,7 +350,7 @@
     const total = D.reduce((a, d) => a + d.pages, 0);
     const cards = D.map((d) => `
       <a class="deck doc" href="#docs/${d.id}">
-        <div class="thumb"><img src="docs/ch${d.id}/thumb.jpg" alt="หน้าแรกเอกสารบทที่ ${parseInt(d.id, 10)}" loading="lazy"></div>
+        <div class="thumb"><img src="docs/ch${d.id}/cover.jpg" alt="ปกเอกสารบทที่ ${parseInt(d.id, 10)}" loading="lazy"></div>
         <div class="body">
           <div class="ch">บทที่ ${parseInt(d.id, 10)}</div>
           <div class="tt">${d.title}</div>

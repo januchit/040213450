@@ -553,8 +553,9 @@ a.hcard:hover::before { width: 100%; }
 @media (max-width: 640px) { .wk { grid-template-columns: 64px 1fr; } .wk .links { grid-column: 1 / -1; justify-content: flex-start; } }
 
 /* ---------- docs ---------- */
-.deck.doc .thumb { aspect-ratio: 4 / 3; }
-.deck.doc .thumb img { object-position: top; }
+.deck.doc .thumb { aspect-ratio: 16 / 9; background: #0E0F0E; }
+.deck.doc:hover .thumb img { transform: scale(1.03); }
+.deck.doc .thumb img { transition: transform .3s; }
 .doc-pages { display: flex; flex-direction: column; align-items: center; gap: 18px; padding: 22px 0; background: var(--bg-soft); border: 1px solid var(--line); border-radius: var(--radius); }
 .doc-page { margin: 0; width: min(860px, calc(100% - 28px)); }
 .doc-page img { width: 100%; height: auto; display: block; background: #fff; box-shadow: 0 1px 3px rgba(0,0,0,.12), 0 6px 18px rgba(0,0,0,.06); }
