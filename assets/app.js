@@ -224,7 +224,7 @@
     const total = S.reduce((a, s) => a + s.pages, 0);
     const cards = S.map((s) => `
       <a class="deck" href="#slides/${s.id}">
-        <div class="thumb"><img src="slides/ch${s.id}/thumb.jpg" alt="หน้าปกบทที่ ${parseInt(s.id, 10)}" loading="lazy"></div>
+        <div class="thumb"><img src="slides/ch${s.id}/cover.jpg" alt="ปกสไลด์บทที่ ${parseInt(s.id, 10)}" loading="lazy"></div>
         <div class="body">
           <div class="ch">บทที่ ${parseInt(s.id, 10)}</div>
           <div class="tt">${s.title}</div>
