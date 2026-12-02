@@ -6,7 +6,7 @@ window.CHECKIN = {
   courseName: "หัวข้อคัดเฉพาะทางด้านคณิตศาสตร์และคอมพิวเตอร์",
   courseNameEn: "Generative AI and Prompt Engineering",
   timeZone: "Asia/Bangkok",
-  apiUrl: "",   // ← วาง Web app URL หลัง Deploy (ขั้นที่ 3)
+  apiUrl: "https://script.google.com/macros/s/AKfycbxV4gm99tQLDUirw9PeE7tgf5hu1jlaA45INwSLQ0TN1IaLBZs0WsHAZWtNcK-PvycU1A/exec",
   sections: [
     { sec: 1, day: 5, start: "13:00", end: "16:00", room: "78-311" }
   ],
