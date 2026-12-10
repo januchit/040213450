@@ -67,6 +67,42 @@
     .tg tr.on { background: var(--green-tint); }
     .tg td:first-child { font-family: var(--mono); font-weight: 700; white-space: nowrap; color: var(--green-dark); }
 
+
+    /* context strategies demo */
+    .strat button { all: unset; box-sizing: border-box; cursor: pointer; background: #fff; border: 1px solid var(--lab-line); border-radius: 10px; padding: .6rem .8rem; font-size: .82rem; line-height: 1.55; transition: border-color .15s, background .15s; }
+    .strat button:hover { border-color: var(--green); }
+    .strat button.on { border-color: var(--green); background: var(--green-tint); box-shadow: 0 0 0 2px rgba(21,163,74,.15); }
+    .strat button b { display: block; font-size: .88rem; color: var(--green-dark); }
+    .sd { margin-top: 1rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: 1rem; }
+    @media (max-width: 860px) { .sd { grid-template-columns: 1fr; } }
+    .sd h5 { margin: 0 0 .5rem; font-size: .8rem; letter-spacing: .04em; color: var(--text-muted); text-transform: uppercase; }
+    .sd-box { background: #fff; border: 1px solid var(--lab-line); border-radius: 12px; padding: .85rem; }
+    .blk { display: flex; gap: .5rem; align-items: flex-start; padding: .38rem .6rem; border-radius: 8px; font-size: .83rem; line-height: 1.5; margin-bottom: .3rem; border: 1px solid transparent; }
+    .blk .tg2 { flex: none; font-family: var(--mono); font-size: .68rem; font-weight: 700; padding: .05rem .4rem; border-radius: 5px; margin-top: .12rem; }
+    .blk.keep { background: #F3FBF6; border-color: #CDEFD9; } .blk.keep .tg2 { background: var(--green); color: #fff; }
+    .blk.drop { background: #F6F6F6; color: #9A9A9A; text-decoration: line-through; } .blk.drop .tg2 { background: #C9C9C9; color: #fff; text-decoration: none; }
+    .blk.sum { background: #EEF6FF00; border: 1px dashed var(--green); } .blk.sum .tg2 { background: var(--ink); color: #fff; }
+    .blk.key { box-shadow: inset 3px 0 0 #E08A00; }
+    .blk.q { background: var(--ink); color: #fff; } .blk.q .tg2 { background: #4ADE80; color: var(--ink); }
+    .sd-flow { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; margin: .2rem 0 .6rem; font-size: .78rem; }
+    .sd-flow span { background: var(--bg-soft); border: 1px solid var(--lab-line); border-radius: 6px; padding: .2rem .5rem; }
+    .sd-flow i { color: var(--gray); }
+    .sd-ans { border-radius: 12px; padding: .8rem .95rem; font-size: .88rem; line-height: 1.7; }
+    .sd-ans.bad { background: #FDF0EF; border: 1px solid #F3C5C2; } .sd-ans.good { background: #F3FBF6; border: 1px solid #CDEFD9; }
+    .sd-ans .who { display: block; font-family: var(--mono); font-size: .7rem; font-weight: 700; margin-bottom: .2rem; }
+    .sd-ans.bad .who { color: #B42318; } .sd-ans.good .who { color: var(--green-dark); }
+    .sd-meta { font-size: .8rem; color: var(--text-muted); margin-top: .6rem; line-height: 1.65; }
+    .sd-meta b { color: var(--ink); }
+    /* lost in the middle */
+    .lim-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 1.2rem; align-items: start; margin-top: .6rem; }
+    @media (max-width: 860px) { .lim-wrap { grid-template-columns: 1fr; } }
+    .lim-docs { display: grid; grid-template-columns: repeat(10, 1fr); gap: 5px; }
+    .lim-docs div { aspect-ratio: 3/4; border-radius: 5px; background: #ECEFEC; border: 1px solid #DADFDA; display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: .68rem; color: #8A8F8A; transition: all .2s; }
+    .lim-docs div.k { background: #E08A00; border-color: #E08A00; color: #fff; font-weight: 700; transform: scale(1.08); }
+    .lim-docs div.zone { background: #F3FBF6; border-color: #CDEFD9; }
+    #limChart { width: 100%; height: auto; background: #fff; border: 1px solid var(--lab-line); border-radius: 12px; }
+    .lim-res { margin-top: .6rem; font-size: .88rem; line-height: 1.65; padding: .65rem .85rem; border-radius: 10px; }
+    .lim-res.hi { background: #F3FBF6; border: 1px solid #CDEFD9; } .lim-res.lo { background: #FDF0EF; border: 1px solid #F3C5C2; }
     /* limitation chat examples */
     .ex-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
     .ex-tabs button { display: inline-flex; align-items: center; gap: .4rem; }
@@ -616,12 +652,31 @@
       <div class="cw-msgs" id="cwMsgs"></div>
 
       <h4 style="margin:1.4rem 0 .2rem; font-size:.95rem; font-weight:800">กลยุทธ์จัดการบริบทขนาดใหญ่ (สไลด์หน้า 19)</h4>
-      <div class="strat">
-        <div><b>Truncation</b>ตัดส่วนที่ไม่สำคัญทิ้ง เก็บเฉพาะส่วนที่จำเป็น — แบบที่เห็นในห้องทดลองนี้</div>
-        <div><b>Summarization</b>สรุปประวัติแชตเก่าให้สั้นลง แล้วใช้บทสรุปแทน</div>
-        <div><b>Chunking</b>แบ่งเอกสารยาวเป็นส่วน ๆ แล้วประมวลทีละส่วน</div>
-        <div><b>Retrieval (RAG)</b>ดึงเฉพาะส่วนที่เกี่ยวข้องมาใส่ Prompt (บทที่ 10)</div>
+      <p class="lab-desc" style="margin-top:.3rem">คลิกการ์ดแต่ละกลยุทธ์ เพื่อดูว่า<b>ข้อมูลส่วนไหนถูกส่งเข้าโมเดลจริง</b> และคำตอบที่ได้เป็นอย่างไร</p>
+      <div class="strat" id="stratCards">
+        <button data-s="0"><b>Truncation</b>ตัดส่วนเก่าทิ้ง เก็บเฉพาะส่วนล่าสุด — แบบที่เห็นในห้องทดลองด้านบน</button>
+        <button data-s="1"><b>Summarization</b>สรุปประวัติแชตเก่าให้สั้นลง แล้วใช้บทสรุปแทน</button>
+        <button data-s="2"><b>Chunking</b>แบ่งเอกสารยาวเป็นส่วน ๆ แล้วประมวลทีละส่วน</button>
+        <button data-s="3"><b>Retrieval (RAG)</b>ดึงเฉพาะส่วนที่เกี่ยวข้องมาใส่ Prompt (บทที่ 10)</button>
       </div>
+      <div class="sd" id="stratDemo"></div>
+
+      <h4 style="margin:1.8rem 0 .2rem; font-size:.95rem; font-weight:800">Lost in the Middle — ข้อมูลอยู่ในหน้าต่าง แต่โมเดลอาจมองข้าม (สไลด์หน้า 18)</h4>
+      <p class="lab-desc" style="margin-top:.3rem">สมมติส่งเอกสาร 20 ชิ้นให้โมเดลตอบคำถาม โดยมีเพียง<b>ชิ้นเดียว</b>ที่มีคำตอบ <b>เลื่อนแถบ</b>เพื่อย้ายเอกสารสำคัญไปตำแหน่งต่าง ๆ แล้วดูโอกาสที่โมเดลจะตอบถูก</p>
+      <div class="lim-wrap">
+        <div>
+          <div class="lim-docs" id="limDocs"></div>
+          <div class="slider-row" style="margin-top:.9rem">
+            <label>ตำแหน่งเอกสารสำคัญ <span class="val" id="limPosVal">1</span></label>
+            <input type="range" id="limPos" min="1" max="20" step="1" value="1">
+          </div>
+        </div>
+        <div>
+          <canvas id="limChart" width="460" height="210"></canvas>
+          <div class="lim-res" id="limRes"></div>
+        </div>
+      </div>
+      <p class="sim-warn"><i class="fa-solid fa-circle-info"></i>กราฟเป็นค่าประมาณเพื่อแสดง<b>รูปทรงตัว U</b> ตามแนวโน้มที่พบในงานวิจัย "Lost in the Middle" (Liu et al., 2023) ตัวเลขจริงขึ้นกับโมเดลและงาน — โมเดลรุ่นใหม่ลดปัญหานี้ลงแล้ว แต่ยังไม่หมดไป</p>
       <div class="lab-note"><i class="fa-solid fa-lightbulb"></i>
         <div><b>โจทย์ชวนคิด:</b> ข้อความแรกบอกว่าผู้ใช้ "แพ้กุ้ง" — หดหน้าต่างจนข้อความนั้นหลุด แล้วโมเดลจะยังรู้ไหมถ้าถามเมนูแนะนำ?
         และแม้ข้อมูลจะยังอยู่ในหน้าต่าง งานวิจัยพบว่าโมเดลมักมองข้ามข้อมูล "ตรงกลาง" (<b>Lost in the Middle</b>) — ข้อมูลสำคัญจึงควรวางไว้ต้นหรือท้าย Prompt</div>
@@ -1355,6 +1410,91 @@
   });
   ssRun(0);
 
+
+
+  /* ============ context strategies demo ============ */
+  const HIST = [
+    'สวัสดีครับ ผม<b>แพ้กุ้ง</b>นะ อาหารที่แนะนำห้ามมีกุ้ง',
+    'ช่วยวางแผนอ่านหนังสือสอบกลางภาคให้หน่อย',
+    'ตอบ: แบ่งอ่านวันละ 2 บท ทบทวนวันศุกร์ …',
+    'ขอสูตรคำนวณเกรดเฉลี่ยสะสม',
+    'ตอบ: GPAX = ผลรวม (เกรด × หน่วยกิต) ÷ หน่วยกิตรวม …',
+    'ผมชอบอาหาร<b>รสจัด เผ็ด ๆ</b> งบมื้อละไม่เกิน 150 บาท',
+    'แนะนำหนังสือ Python สำหรับมือใหม่',
+    'ตอบ: เริ่มจากเอกสารทางการ แล้วฝึกโจทย์สั้น ๆ …'
+  ];
+  const STRAT = [
+    { name:'Truncation',
+      build: () => HIST.map((h, i) => ['' + (i+1), h, i < 4 ? 'drop' : 'keep', i === 0]),
+      flow: null,
+      ans: ['bad', 'แนะนำ<b>ต้มยำกุ้งน้ำข้น</b>รสจัดจ้าน ราคาประมาณ 120 บาท เข้ากับคนชอบเผ็ดครับ'],
+      meta: 'หน้าต่างรับได้ราว 4 ข้อความ จึงตัด <b>ข้อความเก่าสุด 4 ข้อความ</b> ทิ้ง — รวมถึงข้อความที่บอกว่าแพ้กุ้ง โมเดลจึง <b>ไม่รู้</b> ข้อมูลสำคัญนี้อีกแล้ว · ง่ายและถูกที่สุด แต่เสี่ยงทำข้อมูลสำคัญหาย' },
+    { name:'Summarization',
+      build: () => [['สรุป', 'ผู้ใช้<b>แพ้กุ้ง</b> · ชอบรสจัดเผ็ด · งบมื้อละ ≤150 บาท · กำลังเตรียมสอบกลางภาค', 'sum', true]]
+                    .concat(HIST.slice(6).map((h, i) => ['' + (i+7), h, 'keep', false])),
+      flow: ['ข้อความ 1–6 (ยาว)', 'ให้ LLM สรุปเหลือ 1 บรรทัด', 'บทสรุป + ข้อความล่าสุด'],
+      ans: ['good', 'แนะนำ<b>ผัดกะเพราหมูกรอบไข่ดาว</b>เผ็ดมาก ราคาราว 70 บาท — ไม่มีกุ้ง ตามที่คุณแพ้ครับ'],
+      meta: 'ข้อความเก่าถูก <b>ย่อเป็นบทสรุปสั้น ๆ</b> แทนที่จะทิ้ง ข้อมูลสำคัญ (แพ้กุ้ง เผ็ด งบ) จึงยังอยู่ในหน้าต่าง · ใช้ Token น้อยลงมาก แต่รายละเอียดปลีกย่อยอาจหายไป และต้องเรียก LLM เพิ่มเพื่อสรุป' },
+    { name:'Chunking',
+      build: () => [1,2,3,4,5].map(i => ['ส่วน ' + i, 'รายงานประจำปี หน้า ' + ((i-1)*24+1) + '–' + (i*24) + ' → <b>สรุปส่วนที่ ' + i + '</b>', 'keep', false])
+                    .concat([['รวม', 'นำบทสรุปทั้ง 5 ส่วนมารวม แล้วให้ LLM สรุปอีกชั้น', 'sum', false]]),
+      flow: ['รายงาน 120 หน้า (เกินหน้าต่าง)', 'หั่นเป็น 5 ส่วน', 'สรุปทีละส่วน', 'รวมบทสรุป'],
+      ans: ['good', 'สรุปรายงาน: รายได้เพิ่ม 12% จากธุรกิจออนไลน์ ต้นทุนพลังงานสูงขึ้น และปีหน้าจะขยายสาขา 3 แห่ง'],
+      meta: 'ใช้เมื่อ <b>เอกสารเดียวยาวเกินหน้าต่าง</b> เช่น รายงาน 120 หน้า · แต่ละส่วนพอดีหน้าต่าง จึงอ่านได้ครบทั้งเล่ม แต่ความเชื่อมโยง<b>ข้ามส่วน</b>อาจหลุด และเรียก LLM หลายครั้ง (เปลือง Token)' },
+    { name:'Retrieval (RAG)',
+      build: () => [['ค้น', 'คำถาม: "นักศึกษาลาป่วยได้กี่วันโดยไม่หักคะแนน"', 'q', false],
+                    ['#1', 'ระเบียบการเข้าเรียน ข้อ 4: ลาป่วยมีใบรับรองแพทย์ได้ไม่เกิน 3 ครั้ง', 'keep', true],
+                    ['#2', 'ระเบียบการเข้าเรียน ข้อ 5: ขาดเรียนเกิน 20% ไม่มีสิทธิ์สอบ', 'keep', false],
+                    ['#3', 'คู่มือนักศึกษา: ขั้นตอนยื่นใบลาผ่านระบบออนไลน์', 'keep', false],
+                    ['…', 'เอกสารอีก 197 ฉบับที่ไม่เกี่ยวข้อง — ไม่ถูกส่งเข้าโมเดล', 'drop', false]],
+      flow: ['เอกสาร 200 ฉบับ', 'ค้นด้วย Embedding', 'เลือก 3 ฉบับที่คล้ายที่สุด', 'ใส่ใน Prompt'],
+      ans: ['good', 'ลาป่วยโดยมีใบรับรองแพทย์ได้ไม่เกิน <b>3 ครั้ง</b> (ระเบียบการเข้าเรียน ข้อ 4) และรวมแล้วต้องขาดไม่เกิน 20% จึงมีสิทธิ์สอบ (ข้อ 5)'],
+      meta: 'ใช้เมื่อ <b>มีข้อมูลมากเกินกว่าจะใส่ทั้งหมด</b> · ค้นด้วยหลักเดียวกับห้อง Semantic Search แล้วส่งเฉพาะส่วนที่เกี่ยวข้อง ประหยัด Token และอ้างอิงแหล่งที่มาได้ — รายละเอียดเต็มในบทที่ 10' }
+  ];
+  const stratDemo = document.getElementById('stratDemo');
+  function stratShow(i){
+    document.querySelectorAll('#stratCards button').forEach((b, j) => b.classList.toggle('on', j === i));
+    const st = STRAT[i];
+    const blocks = st.build().map(([tag, txt, cls, key]) =>
+      '<div class="blk ' + cls + (key ? ' key' : '') + '"><span class="tg2">' + tag + '</span><span>' + txt + '</span></div>').join('');
+    const flow = st.flow ? '<div class="sd-flow">' + st.flow.map(f => '<span>' + f + '</span>').join('<i class="fa-solid fa-arrow-right"></i>') + '</div>' : '';
+    const q = i < 2 ? '<div class="blk q"><span class="tg2">ใหม่</span><span>มื้อเย็นนี้แนะนำเมนูอะไรดี</span></div>' : '';
+    stratDemo.innerHTML =
+      '<div class="sd-box"><h5>สิ่งที่ส่งเข้าโมเดล</h5>' + flow + blocks + q + '</div>' +
+      '<div><h5 style="margin:0 0 .5rem;font-size:.8rem;letter-spacing:.04em;color:var(--text-muted)">คำตอบของ LLM</h5>' +
+      '<div class="sd-ans ' + st.ans[0] + '"><span class="who">' + (st.ans[0] === 'bad' ? 'LLM · พลาด' : 'LLM') + '</span>' + st.ans[1] + '</div>' +
+      '<div class="sd-meta">' + st.meta + '</div></div>';
+  }
+  document.querySelectorAll('#stratCards button').forEach(b => b.addEventListener('click', () => stratShow(+b.dataset.s)));
+  stratShow(0);
+
+  /* ============ lost in the middle ============ */
+  const limAcc = p => { const t = (p - 1) / 19; return 0.53 + 0.23 * Math.pow(2*t - 1, 2) + (t < 0.5 ? 0.04 * (1 - 2*t) : 0); };
+  const limDocs = document.getElementById('limDocs'), limPos = document.getElementById('limPos');
+  const limChart = document.getElementById('limChart'), lctx = limChart.getContext('2d');
+  for (let i = 1; i <= 20; i++) { const d = document.createElement('div'); d.textContent = i; limDocs.appendChild(d); }
+  function limDraw(){
+    const p = +limPos.value;
+    document.getElementById('limPosVal').textContent = p;
+    limDocs.querySelectorAll('div').forEach((d, i) => { d.className = (i + 1 === p) ? 'k' : ''; });
+    const W = limChart.width, H = limChart.height, L = 40, R = 12, T = 18, B = 30;
+    lctx.clearRect(0, 0, W, H);
+    lctx.font = '11px "IBM Plex Sans Thai", sans-serif'; lctx.fillStyle = '#8A8F8A'; lctx.strokeStyle = '#E5E8E5';
+    [0.5, 0.6, 0.7, 0.8].forEach(v => { const y = T + (0.85 - v) / 0.4 * (H - T - B); lctx.beginPath(); lctx.moveTo(L, y); lctx.lineTo(W - R, y); lctx.stroke(); lctx.fillText(Math.round(v*100) + '%', 6, y + 4); });
+    const X = q => L + (q - 1) / 19 * (W - L - R), Y = v => T + (0.85 - v) / 0.4 * (H - T - B);
+    lctx.fillText('ต้น', L - 4, H - 8); lctx.fillText('กลาง', X(10.5) - 10, H - 8); lctx.fillText('ท้าย', W - R - 18, H - 8);
+    lctx.strokeStyle = '#15A34A'; lctx.lineWidth = 2.5; lctx.beginPath();
+    for (let q = 1; q <= 20; q++) { q === 1 ? lctx.moveTo(X(q), Y(limAcc(q))) : lctx.lineTo(X(q), Y(limAcc(q))); }
+    lctx.stroke(); lctx.lineWidth = 1;
+    lctx.fillStyle = '#E08A00'; lctx.beginPath(); lctx.arc(X(p), Y(limAcc(p)), 6, 0, Math.PI * 2); lctx.fill();
+    const acc = Math.round(limAcc(p) * 100), res = document.getElementById('limRes');
+    const where = p <= 3 ? 'ต้น Prompt' : p >= 18 ? 'ท้าย Prompt' : 'กลาง Prompt';
+    res.className = 'lim-res ' + (acc >= 68 ? 'hi' : 'lo');
+    res.innerHTML = 'เอกสารสำคัญอยู่ <b>' + where + '</b> (ชิ้นที่ ' + p + ' จาก 20) → โอกาสตอบถูกประมาณ <b>' + acc + '%</b><br>' +
+      (acc >= 68 ? 'โมเดลให้ความสำคัญกับข้อมูลช่วง<b>ต้นและท้าย</b>มากกว่า จึงหาเจอได้ดี' : 'ข้อมูลยังอยู่ในหน้าต่างครบ แต่โมเดล<b>มักมองข้ามช่วงกลาง</b> — ควรย้ายข้อมูลสำคัญไปไว้ต้นหรือท้าย หรือส่งเฉพาะเอกสารที่เกี่ยวข้อง (RAG)');
+  }
+  limPos.addEventListener('input', limDraw);
+  limDraw();
 
   /* ============ limitation chat examples ============ */
   const EX = [
