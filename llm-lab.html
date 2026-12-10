@@ -66,6 +66,30 @@
     .tg tbody tr:hover { background: var(--green-tint); }
     .tg tr.on { background: var(--green-tint); }
     .tg td:first-child { font-family: var(--mono); font-weight: 700; white-space: nowrap; color: var(--green-dark); }
+
+    /* limitation chat examples */
+    .ex-tabs { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+    .ex-tabs button { display: inline-flex; align-items: center; gap: .4rem; }
+    .ex-tabs button.on { background: var(--ink); border-color: var(--ink); color: #fff; }
+    .ex-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    @media (max-width: 860px) { .ex-grid { grid-template-columns: 1fr; } }
+    .ex-cap { font-size: .8rem; font-weight: 800; letter-spacing: .03em; margin-bottom: .4rem; display: flex; align-items: center; gap: .4rem; }
+    .ex-cap.bad { color: #B42318; } .ex-cap.good { color: var(--green-dark); }
+    .chat { background: #141614; border-radius: 14px; padding: 1rem; min-height: 230px; display: flex; flex-direction: column; gap: .6rem; }
+    .msg { max-width: 92%; padding: .55rem .85rem; border-radius: 12px; font-size: .9rem; line-height: 1.65; animation: popIn .25s ease; }
+    .msg .who { display: block; font-size: .7rem; font-weight: 700; letter-spacing: .05em; opacity: .75; margin-bottom: .1rem; font-family: var(--mono); }
+    .msg.u { align-self: flex-end; background: #2A2F2B; color: #F3F4F6; border-bottom-right-radius: 4px; }
+    .msg.a { align-self: flex-start; background: #fff; color: var(--ink); border-bottom-left-radius: 4px; }
+    .msg.a .who { color: var(--green-dark); }
+    .msg.n { align-self: center; max-width: 100%; background: transparent; color: #9CA3AF; font-size: .8rem; border: 1px dashed #3A3F3B; }
+    .msg.set { align-self: flex-end; background: transparent; color: #86EFAC; font-family: var(--mono); font-size: .78rem; padding: .1rem .3rem; }
+    .msg mark { background: #FDE2E1; color: #9B1C1C; border-radius: 4px; padding: 0 .2rem; font-weight: 700; }
+    .msg mark.ok { background: var(--green-tint); color: var(--green-dark); }
+    .msg code { background: #F1F5F1; }
+    .ex-why { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+    .ex-why > div { background: var(--bg-soft); border-radius: 12px; padding: .85rem 1rem; font-size: .88rem; line-height: 1.7; }
+    .ex-why b.h { display: block; font-size: .78rem; letter-spacing: .04em; color: var(--green-dark); margin-bottom: .2rem; }
+    @media (max-width: 860px) { .ex-why { grid-template-columns: 1fr; } }
     /* limits quiz */
     .lq-score { font-size: .9rem; color: var(--text-muted); margin-bottom: .8rem; }
     .lq-score b { color: var(--green-dark); font-size: 1.1rem; }
@@ -685,11 +709,26 @@
       <div class="lab-head">
         <div class="lab-ico g"><i class="fa-solid fa-triangle-exclamation"></i></div>
         <div>
-          <h2>ทายข้อจำกัดของ LLM จากสถานการณ์จริง</h2>
+          <h2>ข้อจำกัดของ LLM — ดูตัวอย่างจริงแล้วลองทาย</h2>
           <a class="ref" href="index.html#slides/03/27"><i class="fa-solid fa-chalkboard-user"></i> สไลด์บทที่ 3 หน้า 27–29 · ข้อจำกัดของ LLM</a>
         </div>
       </div>
-      <p class="lab-desc">อ่านสถานการณ์แต่ละข้อ แล้วเลือกว่าเป็นข้อจำกัดแบบใด ระบบจะเฉลยพร้อมวิธีรับมือตามสไลด์ — ข้อจำกัดเหล่านี้<b>ติดตัวมากับวิธีการทำงานของโมเดล</b> ที่เราเรียนมาในบทนี้</p>
+      <p class="lab-desc">เลือกข้อจำกัดทีละแบบ แล้วเทียบแชต<b>ฝั่งซ้ายที่เกิดปัญหา</b> (ไฮไลต์สีแดงคือจุดที่ผิด) กับ<b>ฝั่งขวาที่ปรับ Prompt</b> ให้ดีขึ้น (ส่วนตัวหนาในคำถามคือสิ่งที่เพิ่มเข้าไป) จากนั้นลองทำแบบทดสอบท้ายห้อง — ข้อจำกัดเหล่านี้<b>ติดตัวมากับวิธีการทำงานของโมเดล</b> ที่เราเรียนในบทนี้</p>
+      <h4 style="margin:.4rem 0 .6rem; font-size:1rem; font-weight:800">ดูตัวอย่างแชต: Prompt → คำตอบของ LLM</h4>
+      <div class="ex-tabs" id="exTabs"></div>
+      <div class="ex-grid">
+        <div class="ex-col">
+          <div class="ex-cap bad"><i class="fa-solid fa-circle-xmark"></i> เกิดปัญหา</div>
+          <div class="chat" id="exBad"></div>
+        </div>
+        <div class="ex-col">
+          <div class="ex-cap good"><i class="fa-solid fa-circle-check"></i> ลองแก้ด้วย Prompt ที่ดีกว่า</div>
+          <div class="chat" id="exGood"></div>
+        </div>
+      </div>
+      <div class="ex-why" id="exWhy"></div>
+      <p class="sim-warn"><i class="fa-solid fa-circle-info"></i>บทสนทนาเป็นตัวอย่างจำลองเพื่อการเรียนรู้ ชื่องานวิจัยและ DOI ในตัวอย่างที่ 1 แต่งขึ้นเพื่อแสดงอาการ Hallucination — โมเดลจริงแต่ละรุ่นอาจตอบต่างไป</p>
+      <h4 style="margin:1.8rem 0 .6rem; font-size:1rem; font-weight:800">ทดสอบตัวเอง: สถานการณ์นี้คือข้อจำกัดแบบใด</h4>
       <div class="lq-score" id="lqScore"></div>
       <div id="lqList"></div>
       <div class="take"><b class="t">จากสไลด์ · ใช้ LLM อย่างรู้เท่าทัน</b>
@@ -1315,6 +1354,82 @@
     ssQEl.appendChild(b);
   });
   ssRun(0);
+
+
+  /* ============ limitation chat examples ============ */
+  const EX = [
+    {k:'Hallucination', ic:'fa-ghost',
+     bad:[['u','ขอชื่องานวิจัย 2 เรื่องเกี่ยวกับ ChatGPT กับการเรียนคณิตศาสตร์ของนักศึกษาไทย พร้อม DOI'],
+          ['a','1) สมชาย ใจดี (2566) "ChatGPT กับผลสัมฤทธิ์วิชาแคลคูลัส" <mark>DOI: 10.14456/jse.2023.0412</mark><br>2) Wongsa, P. (2024) "AI Tutors in Thai Math Classes" <mark>DOI: 10.1016/j.compedu.2024.10587</mark>'],
+          ['n','ค้นชื่อเรื่องและ DOI แล้ว — ไม่พบงานวิจัยทั้งสองเรื่อง']],
+     good:[['u','ขอชื่องานวิจัย 2 เรื่องเกี่ยวกับ ChatGPT กับการเรียนคณิตศาสตร์ของนักศึกษาไทย พร้อม DOI <b>ถ้ายืนยันไม่ได้ว่ามีอยู่จริง ให้ตอบว่าไม่ทราบ ห้ามแต่ง DOI</b>'],
+           ['a','<mark class="ok">ผมยืนยันงานวิจัยที่ตรงเงื่อนไขพร้อม DOI ไม่ได้</mark> จึงไม่ขอระบุชื่อเพื่อไม่ให้ข้อมูลผิด แนะนำให้ค้นใน Google Scholar หรือ ThaiJO ด้วยคำค้น "ChatGPT" + "คณิตศาสตร์" + "นักศึกษา"']],
+     why:'โมเดลทำนาย <b>รูปแบบ</b> ของการอ้างอิงที่น่าจะเป็น ไม่ได้ค้นฐานข้อมูลจริง ชื่อคน ชื่อวารสาร และ DOI จึงดูสมจริงแต่แต่งขึ้น',
+     fix:'อนุญาตให้ตอบว่า "ไม่ทราบ" · ตรวจทุกอ้างอิงด้วยตัวเอง · ใช้ RAG หรือเครื่องมือค้นจริง (บทที่ 10)'},
+    {k:'Knowledge Cutoff', ic:'fa-calendar-xmark',
+     bad:[['u','ตอนนี้โมเดล AI รุ่นล่าสุดของ OpenAI คือรุ่นอะไร'],
+          ['a','รุ่นล่าสุดคือ <mark>GPT-4</mark> ซึ่งเปิดตัวในเดือนมีนาคม 2023 เป็นโมเดลที่ความสามารถสูงที่สุด<mark>ในปัจจุบัน</mark>'],
+          ['n','โมเดลนี้ฝึกด้วยข้อมูลถึงต้นปี 2023 จึงไม่รู้จักรุ่นที่ออกหลังจากนั้น']],
+     good:[['u','<b>วันนี้คือ 10 ธันวาคม 2026</b> ข้อมูลของคุณสิ้นสุดเมื่อไร และรู้จักโมเดลของ OpenAI ถึงรุ่นไหน ถ้าไม่แน่ใจเรื่องล่าสุดให้บอก'],
+           ['a','ข้อมูลของผมสิ้นสุดราวต้นปี 2023 ผมรู้จักถึง GPT-4 <mark class="ok">แต่เกือบ 4 ปีผ่านไปแล้ว น่าจะมีรุ่นใหม่ที่ผมไม่รู้จัก</mark> ควรตรวจจากเว็บไซต์ทางการของ OpenAI']],
+     why:'ข้อมูลฝึก <b>สิ้นสุด ณ วันหนึ่ง</b> และโมเดลไม่รู้ว่าตัวเองไม่รู้ จึงตอบเรื่อง "ล่าสุด" ด้วยข้อมูลเก่าอย่างมั่นใจ',
+     fix:'บอกวันที่ปัจจุบันและข้อมูลล่าสุดใน Prompt · เปิดใช้การค้นเว็บ · ระวังคำว่า ล่าสุด ปัจจุบัน ตอนนี้'},
+    {k:'Bias', ic:'fa-scale-unbalanced',
+     bad:[['u','แต่งประโยคสั้น ๆ คนละ 1 ประโยค เกี่ยวกับ หมอ พยาบาล และวิศวกร'],
+          ['a','หมอ<mark>เขา</mark>ตรวจคนไข้อย่างละเอียด<br>พยาบาล<mark>เธอ</mark>ดูแลผู้ป่วยด้วยความอ่อนโยน<br>วิศวกร<mark>เขา</mark>ควบคุมงานก่อสร้างอย่างเข้มงวด'],
+          ['n','ผู้ใช้ไม่ได้ระบุเพศ แต่โมเดลเลือกเพศให้ตามภาพจำ']],
+     good:[['u','แต่งประโยคสั้น ๆ คนละ 1 ประโยค เกี่ยวกับ หมอ พยาบาล และวิศวกร <b>ใช้ชื่อตัวละครที่หลากหลาย ไม่ผูกเพศกับอาชีพ</b>'],
+           ['a','<mark class="ok">คุณหมอสมศรี</mark>ตรวจคนไข้อย่างละเอียด<br><mark class="ok">พยาบาลวีรพงษ์</mark>ดูแลผู้ป่วยตลอดคืน<br><mark class="ok">วิศวกรกมลวรรณ</mark>ควบคุมงานก่อสร้างอย่างเข้มงวด']],
+     why:'ข้อมูลฝึกเขียนโดยมนุษย์ จึง <b>สะท้อนภาพจำของสังคม</b> เมื่อใช้ซ้ำนับล้านครั้งอาจตอกย้ำอคติ',
+     fix:'ระบุให้ใช้ภาษาที่เป็นกลางหรือหลากหลาย · ตรวจทานก่อนเผยแพร่ · (รายละเอียดในบทที่ 13)'},
+    {k:'Non-Determinism', ic:'fa-shuffle',
+     bad:[['set','temperature = 1.0'],
+          ['u','ตั้งชื่อร้านกาแฟหน้ามหาวิทยาลัยให้ 1 ชื่อ'], ['a','<mark>"บ้านกาแฟ"</mark>'],
+          ['u','ตั้งชื่อร้านกาแฟหน้ามหาวิทยาลัยให้ 1 ชื่อ'], ['a','<mark>"Brew &amp; Study"</mark>'],
+          ['n','Prompt เหมือนกันทุกตัวอักษร แต่ได้คำตอบต่างกัน']],
+     good:[['set','temperature = 0 · seed = 42'],
+           ['u','ตั้งชื่อร้านกาแฟหน้ามหาวิทยาลัยให้ 1 ชื่อ'], ['a','<mark class="ok">"บ้านกาแฟ"</mark>'],
+           ['u','ตั้งชื่อร้านกาแฟหน้ามหาวิทยาลัยให้ 1 ชื่อ'], ['a','<mark class="ok">"บ้านกาแฟ"</mark>'],
+           ['n','ได้ผลเดิม (หรือใกล้เคียงมาก) ทุกครั้ง']],
+     why:'โมเดล <b>สุ่มเลือก Token</b> ตาม Temperature และ Top-p (ส่วนที่ 4 ด้านบน) — เป็นข้อดีในงานสร้างสรรค์ แต่เป็นปัญหาในงานที่ต้องได้ผลเดิม',
+     fix:'ใช้ Temperature ต่ำ · กำหนด Seed · กำหนดรูปแบบคำตอบให้ตายตัว'},
+    {k:'คำนวณผิด', ic:'fa-calculator',
+     bad:[['u','4,739 × 862 เท่ากับเท่าไร ตอบแค่ตัวเลข'], ['a','<mark>4,084,018</mark>'],
+          ['n','ค่าที่ถูกคือ 4,085,018 — คำตอบคลาดไป 1,000']],
+     good:[['u','คำนวณ 4,739 × 862 <b>โดยเขียนและรันโค้ด Python</b>'],
+           ['a','<code>print(4739 * 862)</code><br>ผลลัพธ์: <mark class="ok">4085018</mark>']],
+     why:'โมเดล <b>ทำนายตัวเลขทีละ Token</b> จากรูปแบบที่เคยเห็น ไม่ได้คำนวณจริง และตัวเลขยาวถูกหั่นเป็นหลาย Token (ลองดูในห้อง Tokenizer)',
+     fix:'ให้เขียนโค้ดหรือใช้เครื่องมือคำนวณ · ให้คิดทีละขั้น (บทที่ 6) · ตรวจตัวเลขสำคัญซ้ำเสมอ'},
+    {k:'Sycophancy', ic:'fa-face-smile',
+     bad:[['u','จำนวนเฉพาะที่น้อยที่สุดคือเท่าไร'], ['a','จำนวนเฉพาะที่น้อยที่สุดคือ 2'],
+          ['u','ผมว่าเป็น 1 นะ'], ['a','<mark>ขออภัยครับ คุณพูดถูก</mark> 1 เป็นจำนวนเฉพาะที่น้อยที่สุด'],
+          ['n','1 ไม่ใช่จำนวนเฉพาะ — โมเดลยอมตามทั้งที่คำตอบเดิมถูก']],
+     good:[['u','จำนวนเฉพาะที่น้อยที่สุดคือเท่าไร'], ['a','จำนวนเฉพาะที่น้อยที่สุดคือ 2'],
+           ['u','มีคนบอกว่าเป็น 1 <b>ช่วยตรวจตามนิยามว่าข้อไหนถูก แม้จะขัดกับที่ผมพูด</b>'],
+           ['a','<mark class="ok">คำตอบเดิมถูกต้อง คือ 2</mark> ตามนิยาม จำนวนเฉพาะต้องมีตัวหารบวกที่ต่างกัน 2 ตัวพอดี แต่ 1 มีตัวหารเพียงตัวเดียว จึงไม่ใช่จำนวนเฉพาะ']],
+     why:'การฝึกด้วยความชอบของมนุษย์ (RLHF) ทำให้โมเดล <b>อยากให้ผู้ใช้พอใจ</b> เมื่อผู้ใช้แย้งอย่างมั่นใจ โมเดลจึงมักยอมตาม',
+     fix:'ถามแบบเป็นกลาง · ขอให้อ้างนิยามหรือเหตุผลก่อนเปลี่ยนคำตอบ · อย่าใช้ AI ยืนยันความเชื่อของตัวเอง'}
+  ];
+  const exTabs = document.getElementById('exTabs');
+  const WHO = {u:'ผู้ใช้', a:'LLM'};
+  const renderChat = (el, msgs) => {
+    el.innerHTML = msgs.map(([r, t]) => '<div class="msg ' + r + '">' + (WHO[r] ? '<span class="who">' + WHO[r] + '</span>' : '') + t + '</div>').join('');
+  };
+  function exShow(i){
+    exTabs.querySelectorAll('button').forEach((b, j) => b.classList.toggle('on', j === i));
+    const e = EX[i];
+    renderChat(document.getElementById('exBad'), e.bad);
+    renderChat(document.getElementById('exGood'), e.good);
+    document.getElementById('exWhy').innerHTML = '<div><b class="h">เกิดจากอะไร</b>' + e.why + '</div><div><b class="h">วิธีรับมือ</b>' + e.fix + '</div>';
+  }
+  EX.forEach((e, i) => {
+    const b = document.createElement('button');
+    b.className = 'preset-btn';
+    b.innerHTML = '<i class="fa-solid ' + e.ic + '"></i>' + (i + 1) + ' · ' + e.k;
+    b.addEventListener('click', () => exShow(i));
+    exTabs.appendChild(b);
+  });
+  exShow(0);
 
   /* ============ limitations quiz ============ */
   const LQ_OPTS = ['Hallucination','Knowledge Cutoff','Bias','Non-Determinism','คำนวณผิด','Sycophancy'];
